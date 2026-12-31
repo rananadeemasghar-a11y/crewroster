@@ -194,10 +194,15 @@ i[data-i]{display:inline-flex}i[data-i] svg{width:18px;height:18px;stroke:curren
   <div class="card2 dz"><div class="ct" style="color:var(--red)"><i data-i="warn"></i>Danger zone</div><button class="d" style="width:100%" onclick="resetMonth()">Reset month</button></div>
  </div>
  <div id="p-backup" hidden>
-  <div class="card2"><div class="ct"><i data-i="user"></i>Google account</div><div id="acct"></div>
-   <button class="gbtn" onclick="signIn()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign in with Google</button><button class="g" style="width:100%;margin-top:8px" onclick="signOut()">Sign out</button>
+  <div class="card2"><div class="ct"><i data-i="cloud"></i>Cloud backup</div><div id="fbAcct"></div>
+   <button class="gbtn" id="fbIn" onclick="fbSignIn()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign in with Google</button><button class="g" id="fbOut" style="width:100%" onclick="fbSignOut()">Sign out</button>
+   <label class="f" style="margin-top:10px">Auto backup<select id="fbSel" onchange="S.autoDays=+this.value;save();render()"><option value="0">Off</option><option value="1">Every 1 day</option><option value="3">Every 3 days</option><option value="7">Every 7 days</option><option value="15">Every 15 days</option><option value="30">Every 30 days</option></select></label>
+   <div class="row"><button class="s" onclick="cloudBackup()">Backup now</button><button class="s" onclick="cloudRestore()">Restore from cloud</button></div>
+   <div class="muted" id="fbStat" style="margin-top:8px"></div></div>
+  <div class="card2"><div class="ct"><i data-i="user"></i>Google Drive (optional)</div><div id="acct"></div>
+   <button class="gbtn" onclick="signIn()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign in for Drive</button><button class="g" style="width:100%;margin-top:8px" onclick="signOut()">Sign out</button>
    <label class="f" style="margin-top:10px">Google Client ID<input id="cid" placeholder="xxxx.apps.googleusercontent.com" onchange="S.clientId=this.value.trim();save()"></label></div>
-  <div class="card2"><div class="ct"><i data-i="cloud"></i>Cloud backup</div><div class="row"><button class="s" onclick="driveBackup()"><i data-i="up"></i>Backup to Drive</button><button class="s" onclick="driveRestore()"><i data-i="down"></i>Restore from Drive</button></div><div class="muted" id="lastBk" style="margin-top:8px"></div></div>
+  <div class="card2"><div class="ct"><i data-i="cloud"></i>Drive backup</div><div class="row"><button class="s" onclick="driveBackup()"><i data-i="up"></i>Backup to Drive</button><button class="s" onclick="driveRestore()"><i data-i="down"></i>Restore from Drive</button></div><div class="muted" id="lastBk" style="margin-top:8px"></div></div>
   <div class="card2"><div class="ct"><i data-i="db"></i>Files on this phone</div><div class="row"><button class="g" onclick="dlJson()"><i data-i="down"></i>Download JSON</button><button class="g" onclick="exportCSV()"><i data-i="file"></i>Export CSV</button></div>
    <label class="f fpick" style="margin-top:10px">Restore from file<input type="file" accept=".json" onchange="fileRestore(event)"></label></div>
  </div>
@@ -270,7 +275,7 @@ const nowT=()=>{const d=new Date();return`${p2(d.getHours())}:${p2(d.getMinutes(
 const money=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:1});
 let token=null,tokenExp=0,client=null,notice='',tab='profile',draftDp=null;
 
-function defaults(){return{name:'',salary:0,duty:8,otm:1,off:0,wd:26,paidHol:true,dedAbs:true,pin:'',clientId:'',user:null,lastBackup:'',ym:today().slice(0,7),dp:'',punchLog:{},months:{}}}
+function defaults(){return{fb:null,fbLast:0,fbErr:'',autoDays:7,name:'',salary:0,duty:8,otm:1,off:0,wd:26,paidHol:true,dedAbs:true,pin:'',clientId:'',user:null,lastBackup:'',ym:today().slice(0,7),dp:'',punchLog:{},months:{}}}
 function load(){try{const r=localStorage.getItem(K);return r?{...defaults(),...JSON.parse(r)}:defaults()}catch(e){return defaults()}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Storage full. Download a backup and remove the photo.')}}
 let S=load();
@@ -389,7 +394,7 @@ async function findFile(t){
  const q=encodeURIComponent(`name='${BK}'`),r=await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`,{headers:{Authorization:'Bearer '+t}});
  if(!r.ok)throw new Error('Drive error '+r.status);return(await r.json()).files[0]||null;
 }
-function payload(){const c={...S};delete c.user;delete c.clientId;return JSON.stringify(c)}
+function payload(){const c={...S};delete c.user;delete c.clientId;delete c.fb;delete c.fbErr;return JSON.stringify(c)}
 async function driveBackup(){
  try{
   const t=await getToken(),f=await findFile(t),meta={name:BK};if(!f)meta.parents=['appDataFolder'];
@@ -410,7 +415,7 @@ async function driveRestore(){
 }
 function applyBackup(txt){
  const d=JSON.parse(txt);if(!d||typeof d!=='object'||!d.months)throw new Error('This is not a CrewRoster backup.');
- const keep={user:S.user,clientId:S.clientId};S={...defaults(),...d,...keep};save();render();toast('Backup restored');
+ const keep={user:S.user,clientId:S.clientId,fb:S.fb};S={...defaults(),...d,...keep};save();render();toast('Backup restored');
 }
 function fileRestore(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{applyBackup(r.result)}catch(x){alert(x.message)}};r.readAsText(f)}
 function dl(name,type,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -445,6 +450,48 @@ function drawCharts(s){
   x.fillStyle=TC;x.fillText(money(v),lw+bl+6,y)});
 }
 addEventListener('resize',()=>{if($('v-detail').classList.contains('on'))drawCharts(calc(S.ym))});
+/* Firebase cloud backup: the phone keeps the data, the cloud only keeps a copy */
+const FBC={apiKey:"AIzaSyCEo1POthy7WQUuqGoYrM77pkDjsxAB3E4",authDomain:"crewroster-42ad1.firebaseapp.com",projectId:"crewroster-42ad1",storageBucket:"crewroster-42ad1.firebasestorage.app",messagingSenderId:"92294001710",appId:"1:92294001710:web:bf4e5ac01ef80827ca5bbf"};
+const FBU=n=>`https://www.gstatic.com/firebasejs/10.14.1/firebase-${n}.js`;let fbm=null,autoBusy=false;
+async function fbLoad(){if(fbm)return fbm;const[A,Au,Fs]=await Promise.all([import(FBU('app')),import(FBU('auth')),import(FBU('firestore'))]);
+ const app=A.getApps().length?A.getApp():A.initializeApp(FBC);fbm={Au,Fs,auth:Au.getAuth(app),db:Fs.getFirestore(app)};return fbm}
+function fbErr(e){const c=(e&&(e.code||e.message))||'';
+ if(/unauthorized-domain/.test(c))return'This website is not allowed yet. Add it in Firebase: Authentication, Settings, Authorized domains.';
+ if(/operation-not-allowed/.test(c))return'Google sign-in is not turned on in Firebase yet.';
+ if(/popup-blocked/.test(c))return'The sign-in window was blocked. Allow pop-ups and try again.';
+ if(/popup-closed|cancelled/.test(c))return'Sign-in was cancelled.';
+ if(/permission-denied/.test(c))return'The database rules are not set yet.';
+ if(/need-login/.test(c))return'Please sign in with Google again.';
+ if(/network|unavailable|Failed to fetch|import/.test(c))return'No internet. Try again when the internet is back.';
+ return'Cloud error: '+String(c).slice(0,120)}
+async function fbSignIn(){if(!navigator.onLine){alert('No internet. You need internet only to sign in.');return}
+ try{const m=await fbLoad(),r=await m.Au.signInWithPopup(m.auth,new m.Au.GoogleAuthProvider());S.fb={uid:r.user.uid,email:r.user.email,name:r.user.displayName};S.fbErr='';save();render();toast('Signed in: '+S.fb.email)}catch(e){alert(fbErr(e))}}
+async function fbSignOut(){try{if(navigator.onLine){const m=await fbLoad();await m.Au.signOut(m.auth)}}catch(e){}S.fb=null;save();render();toast('Signed out. Your data stays on this phone.')}
+const backupDocs=()=>{const d={...S};['pin','clientId','user','fb','fbErr','months'].forEach(k=>delete d[k]);return d};
+async function fbUser(m){await m.auth.authStateReady();const u=m.auth.currentUser;if(!u||u.uid!==S.fb.uid)throw{code:'need-login'};return u}
+async function cloudBackup(quiet){
+ if(!S.fb){if(!quiet)alert('Sign in with Google first.');return false}
+ if(!navigator.onLine){if(!quiet)alert('No internet now. The backup will go automatically when the internet is back.');return false}
+ try{const m=await fbLoad(),u=await fbUser(m),{doc,writeBatch,serverTimestamp}=m.Fs;let b=writeBatch(m.db),n=1;
+  b.set(doc(m.db,'users',u.uid,'backup','profile'),{data:JSON.stringify(backupDocs()),updatedAt:serverTimestamp(),app:'CrewRoster'});
+  for(const[ym,mo]of Object.entries(S.months)){b.set(doc(m.db,'users',u.uid,'months',ym),{data:JSON.stringify(mo),updatedAt:serverTimestamp()});if(++n>=450){await b.commit();b=writeBatch(m.db);n=0}}
+  await b.commit();S.fbLast=Date.now();S.fbErr='';save();render();if(!quiet)toast('Cloud backup done');return true
+ }catch(e){const t=fbErr(e);if(quiet){S.fbErr=t;save();render()}else alert(t);return false}}
+async function cloudRestore(){
+ if(!S.fb){alert('Sign in with Google first.');return}
+ if(!navigator.onLine){alert('No internet now.');return}
+ if(!await dialog({title:'Restore from cloud?',msg:'Data on this phone will be replaced by your cloud backup.',ok:'Restore'}))return;
+ try{const m=await fbLoad(),u=await fbUser(m),{doc,getDoc,getDocs,collection}=m.Fs,p=await getDoc(doc(m.db,'users',u.uid,'backup','profile'));
+  if(!p.exists()){alert('No cloud backup found for this account yet.');return}
+  const prof=JSON.parse(p.data().data),months={};(await getDocs(collection(m.db,'users',u.uid,'months'))).forEach(d=>{months[d.id]=JSON.parse(d.data().data)});
+  const keep={pin:S.pin,clientId:S.clientId,user:S.user,fb:S.fb};S={...defaults(),...prof,months,...keep,fbLast:Date.now()};save();render();toast('Restored from cloud')
+ }catch(e){alert(fbErr(e))}}
+const autoDue=()=>!!S.fb&&S.autoDays>0&&Date.now()-(S.fbLast||0)>S.autoDays*864e5;
+async function autoBackup(){if(autoBusy||!autoDue()||!navigator.onLine)return;autoBusy=true;try{await cloudBackup(true)}finally{autoBusy=false}}
+function fbStatus(){if(!S.fb)return'Not signed in. Sign in once to turn on cloud backup. The app works fully without internet.';
+ let t='Last cloud backup: '+(S.fbLast?new Date(S.fbLast).toLocaleString():'never');
+ if(S.autoDays>0)t+=autoDue()?(navigator.onLine?' | due now':' | waiting for internet'):' | next in about '+Math.max(1,Math.ceil((S.fbLast+S.autoDays*864e5-Date.now())/864e5))+' day(s)';
+ return S.fbErr?t+' | '+S.fbErr:t}
 /* Adjustments, slip, theme, language */
 async function setAdv(k,v){if(!await askPin()){render();return}
  const m=ensure(k.slice(0,7)),list=m.adj=m.adj||[],a=Math.max(0,+v||0),e=list.find(x=>x.t==='advance'&&x.d===k);
@@ -527,7 +574,7 @@ function savePdf(sm){try{const f=pdfFile(sm),a=document.createElement('a');a.hre
 async function shareSlip(){try{const f=pdfFile();if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Salary slip '+S.ym});return}}catch(e){if(e.name==='AbortError')return}shareText()}
 function toggleDark(){S.dark=!S.dark;save();render()}
 function toggleLang(){S.lang=S.lang==='ur'?'en':'ur';save();render()}
-const UR={'Sample PDF':'نمونہ PDF','Rest time per day (hours, 0 = none)':'روزانہ آرام کا وقت (گھنٹے، 0 = کوئی نہیں)','Bank account no':'بینک اکاؤنٹ نمبر','Save PDF':'PDF محفوظ کریں','Good morning':'صبح بخیر','Good afternoon':'سلام','Good evening':'شام بخیر','Save PDF':'PDF محفوظ کریں','Print':'پرنٹ','Share':'شیئر کریں','Salary slip':'تنخواہ سلپ','Earnings':'آمدنی','Deductions':'کٹوتیاں','Net payable':'خالص ادائیگی','Account':'اکاؤنٹ','Edit profile':'پروفائل میں ترمیم','Work and pay':'کام اور تنخواہ','Salary and month settings':'تنخواہ اور مہینے کی سیٹنگز','Security':'سیکیورٹی','PIN lock':'پن لاک','Data':'ڈیٹا','Backup and restore':'بیک اپ اور بحالی','Preferences':'ترجیحات','Language':'زبان','Dark mode':'ڈارک موڈ','Help':'مدد','About CrewRoster':'کرو روسٹر کے بارے میں','On':'آن','Off':'آف','Personal':'ذاتی','Pay':'تنخواہ','Pay rules':'تنخواہ کے اصول','Designation':'عہدہ','Company':'ادارہ','Employee ID':'ملازم نمبر','Phone':'فون','Date of joining':'تاریخِ ملازمت','Profile photo':'پروفائل تصویر','Danger zone':'خطرناک زون','Home':'ہوم','Salary detail':'تنخواہ کی تفصیل','Salary sheet':'تنخواہ شیٹ','Smart IN':'اسمارٹ اِن','Smart OUT':'اسمارٹ آؤٹ','Salary calculator':'تنخواہ کیلکولیٹر','Base salary':'بنیادی تنخواہ','Final payable':'کل قابلِ ادائیگی','Month overview':'مہینے کا خلاصہ','Month days':'مہینے کے دن','Working days':'کام کے دن','Holidays':'چھٹیاں','Absent':'غیر حاضر','Worked':'کام کیا','Overtime':'اوور ٹائم','Daily hours graph':'روزانہ گھنٹوں کا گراف','Salary graph':'تنخواہ کا گراف','Rates and hours':'ریٹ اور گھنٹے','Pay per hour':'فی گھنٹہ اجرت','Pay per day':'فی دن اجرت','Hours per day':'روزانہ گھنٹے','Present':'حاضر','Holiday':'چھٹی','Calendar':'کیلنڈر','Saved months':'محفوظ مہینے','Profile':'پروفائل','Settings':'سیٹنگز','Backup':'بیک اپ','About':'تعارف','Save':'محفوظ کریں','Cancel':'منسوخ','Close':'بند کریں','Name':'نام','Monthly salary':'ماہانہ تنخواہ','Duty hours per day':'روزانہ ڈیوٹی گھنٹے','Overtime multiplier':'اوور ٹائم ضرب','Month':'مہینہ','Weekly holiday':'ہفتہ وار چھٹی','Working days per month':'مہینے کے کام کے دن','Set PIN':'پن لگائیں','Lock now':'ابھی لاک کریں','Reset month':'مہینہ ری سیٹ','Sign in with Google':'گوگل سے لاگ اِن','Sign out':'لاگ آؤٹ','Backup to Drive':'ڈرائیو پر بیک اپ','Restore from Drive':'ڈرائیو سے بحال کریں','Download JSON':'JSON ڈاؤن لوڈ','Export CSV':'CSV ایکسپورٹ','Advance, bonus and deductions':'ایڈوانس، بونس اور کٹوتیاں','Bonus':'بونس','Allowance':'الاؤنس','Advance':'ایڈوانس','Deduction':'کٹوتی','Add':'شامل کریں','Salary slip (PDF)':'تنخواہ سلپ (PDF)','Bonus and allowance':'بونس اور الاؤنس','Advance and deductions':'ایڈوانس اور کٹوتیاں','Total salary':'کل تنخواہ','Salary':'تنخواہ','Present days':'حاضر دن','Date':'تاریخ','Day':'دن','Work':'کام','OT':'او ٹی','OT pay':'او ٹی رقم','Status':'حیثیت','Absent deduction':'غیر حاضری کٹوتی','Today IN / OUT':'آج اِن / آؤٹ','Total worked hours':'کل کام کے گھنٹے','Overtime hours':'اوور ٹائم گھنٹے','Absent hours':'غیر حاضری گھنٹے','Total salary ':'کل تنخواہ'};
+const UR={'Cloud backup':'کلاؤڈ بیک اپ','Auto backup':'خودکار بیک اپ','Backup now':'ابھی بیک اپ','Restore from cloud':'کلاؤڈ سے بحال کریں','Google Drive (optional)':'گوگل ڈرائیو (اختیاری)','Drive backup':'ڈرائیو بیک اپ','Sign in for Drive':'ڈرائیو کے لیے لاگ اِن','Sample PDF':'نمونہ PDF','Rest time per day (hours, 0 = none)':'روزانہ آرام کا وقت (گھنٹے، 0 = کوئی نہیں)','Bank account no':'بینک اکاؤنٹ نمبر','Save PDF':'PDF محفوظ کریں','Good morning':'صبح بخیر','Good afternoon':'سلام','Good evening':'شام بخیر','Save PDF':'PDF محفوظ کریں','Print':'پرنٹ','Share':'شیئر کریں','Salary slip':'تنخواہ سلپ','Earnings':'آمدنی','Deductions':'کٹوتیاں','Net payable':'خالص ادائیگی','Account':'اکاؤنٹ','Edit profile':'پروفائل میں ترمیم','Work and pay':'کام اور تنخواہ','Salary and month settings':'تنخواہ اور مہینے کی سیٹنگز','Security':'سیکیورٹی','PIN lock':'پن لاک','Data':'ڈیٹا','Backup and restore':'بیک اپ اور بحالی','Preferences':'ترجیحات','Language':'زبان','Dark mode':'ڈارک موڈ','Help':'مدد','About CrewRoster':'کرو روسٹر کے بارے میں','On':'آن','Off':'آف','Personal':'ذاتی','Pay':'تنخواہ','Pay rules':'تنخواہ کے اصول','Designation':'عہدہ','Company':'ادارہ','Employee ID':'ملازم نمبر','Phone':'فون','Date of joining':'تاریخِ ملازمت','Profile photo':'پروفائل تصویر','Danger zone':'خطرناک زون','Home':'ہوم','Salary detail':'تنخواہ کی تفصیل','Salary sheet':'تنخواہ شیٹ','Smart IN':'اسمارٹ اِن','Smart OUT':'اسمارٹ آؤٹ','Salary calculator':'تنخواہ کیلکولیٹر','Base salary':'بنیادی تنخواہ','Final payable':'کل قابلِ ادائیگی','Month overview':'مہینے کا خلاصہ','Month days':'مہینے کے دن','Working days':'کام کے دن','Holidays':'چھٹیاں','Absent':'غیر حاضر','Worked':'کام کیا','Overtime':'اوور ٹائم','Daily hours graph':'روزانہ گھنٹوں کا گراف','Salary graph':'تنخواہ کا گراف','Rates and hours':'ریٹ اور گھنٹے','Pay per hour':'فی گھنٹہ اجرت','Pay per day':'فی دن اجرت','Hours per day':'روزانہ گھنٹے','Present':'حاضر','Holiday':'چھٹی','Calendar':'کیلنڈر','Saved months':'محفوظ مہینے','Profile':'پروفائل','Settings':'سیٹنگز','Backup':'بیک اپ','About':'تعارف','Save':'محفوظ کریں','Cancel':'منسوخ','Close':'بند کریں','Name':'نام','Monthly salary':'ماہانہ تنخواہ','Duty hours per day':'روزانہ ڈیوٹی گھنٹے','Overtime multiplier':'اوور ٹائم ضرب','Month':'مہینہ','Weekly holiday':'ہفتہ وار چھٹی','Working days per month':'مہینے کے کام کے دن','Set PIN':'پن لگائیں','Lock now':'ابھی لاک کریں','Reset month':'مہینہ ری سیٹ','Sign in with Google':'گوگل سے لاگ اِن','Sign out':'لاگ آؤٹ','Backup to Drive':'ڈرائیو پر بیک اپ','Restore from Drive':'ڈرائیو سے بحال کریں','Download JSON':'JSON ڈاؤن لوڈ','Export CSV':'CSV ایکسپورٹ','Advance, bonus and deductions':'ایڈوانس، بونس اور کٹوتیاں','Bonus':'بونس','Allowance':'الاؤنس','Advance':'ایڈوانس','Deduction':'کٹوتی','Add':'شامل کریں','Salary slip (PDF)':'تنخواہ سلپ (PDF)','Bonus and allowance':'بونس اور الاؤنس','Advance and deductions':'ایڈوانس اور کٹوتیاں','Total salary':'کل تنخواہ','Salary':'تنخواہ','Present days':'حاضر دن','Date':'تاریخ','Day':'دن','Work':'کام','OT':'او ٹی','OT pay':'او ٹی رقم','Status':'حیثیت','Absent deduction':'غیر حاضری کٹوتی','Today IN / OUT':'آج اِن / آؤٹ','Total worked hours':'کل کام کے گھنٹے','Overtime hours':'اوور ٹائم گھنٹے','Absent hours':'غیر حاضری گھنٹے','Total salary ':'کل تنخواہ'};
 function applyLang(){const ur=S.lang==='ur';document.documentElement.dir=ur?'rtl':'ltr';document.documentElement.lang=ur?'ur':'en';
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){if(n.parentNode.closest('script,style'))continue;if(n._tr!==n.nodeValue)n._o=n.nodeValue;const o=n._o,k=o.trim(),v=ur&&UR[k]?o.replace(k,UR[k]):o;n.nodeValue=n._tr=v}}
@@ -571,11 +618,12 @@ function render(){
  {const first=new Date(S.ym+'-01T00:00:00').getDay(),dd=S.months[S.ym].days;let ch=DAYS.map(d=>`<b class="cw">${d}</b>`).join('')+'<i></i>'.repeat(first);
   Object.keys(dd).sort().forEach((k,i)=>{const r=dd[k],x=rowCalc(r,s.c.duty,s.c.rest);ch+=`<div class="cd st-${r.s}${k===t?' ct':''}"><b>${i+1}</b><span>${x.w?x.w+'h':'&nbsp;'}</span></div>`});$('cal').innerHTML=`<div class="cg">${ch}</div>`;
   $('adjList').innerHTML=adjHtml(curYm(),true)}
+ $('fbIn').hidden=!!S.fb;$('fbOut').hidden=!S.fb;$('fbSel').value=String(S.autoDays);$('fbStat').textContent=fbStatus();$('fbAcct').innerHTML=S.fb?`<div class="user"><div><b>${esc(S.fb.name||'')}</b><div class="muted">${esc(S.fb.email)}</div></div></div>`:'';
  $('lastBk').textContent=S.lastBackup?'Last Drive backup: '+S.lastBackup:'No Drive backup yet.';
  {const I={u:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',w:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',l:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',c:'<path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/>',g:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',m:'<path d="M20 14A8 8 0 1110 4a6.5 6.5 0 0010 10z"/>',i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
   const MI=(ic,l,sub,act)=>`<div class="mi" onclick="${act}"><span class="mic"><svg viewBox="0 0 24 24">${I[ic]}</svg></span><span class="t">${l}</span>${sub?`<small class="pv">${sub}</small>`:''}<span class="ch">›</span></div>`,GR=(t,...r)=>`<div class="mg">${t}</div><div class="mcard">${r.join('')}</div>`;
   $('p-menu').innerHTML=GR('Account',MI('u','Edit profile','',"setTab('profile')"))+GR('Work and pay',MI('w','Salary and month settings','',"setTab('settings')"))+GR('Security',MI('l','PIN lock',S.pin?'On':'Off','setPin()'))+GR('Data',MI('c','Backup and restore','',"setTab('backup')"))+GR('Preferences',MI('g','Language',S.lang==='ur'?'اردو':'English','toggleLang()'),MI('m','Dark mode',S.dark?'On':'Off','toggleDark()'))+GR('Help',MI('i','About CrewRoster','',"setTab('about')"));
-  const hr=new Date().getHours();$('greet').textContent=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';$('dName').textContent=S.name||'Your name';$('dSub').textContent=S.role||(S.user?S.user.email:'Not signed in');
+  const hr=new Date().getHours();$('greet').textContent=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';$('dName').textContent=S.name||'Your name';$('dSub').textContent=S.role||((S.fb&&S.fb.email)||(S.user&&S.user.email)||'Not signed in');
   $('dDp').innerHTML=S.dp?`<img src="${S.dp}" alt="">`:esc((S.name||'CR').slice(0,2).toUpperCase())}
  document.querySelectorAll('i[data-i]').forEach(e=>{if(!e.firstChild)e.innerHTML=`<svg viewBox="0 0 24 24">${IC2[e.dataset.i]}</svg>`});drawerFoot();
  applyLang();
@@ -584,6 +632,7 @@ function render(){
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='updated')toast('New version ready. Close and reopen the app to update.')});navigator.serviceWorker.register('sw.js').catch(()=>{})}
 rollover();view('home');setTab('menu');render();setInterval(()=>{if(rollover())render()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rollover())render()});
 if(S.pin)$('lock').classList.add('on');
+setTimeout(autoBackup,4000);addEventListener('online',()=>{render();autoBackup()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoBackup()});
 /* While any overlay is open, the screens underneath cannot be touched or scrolled */
 const ovs=['drawer','slipView','dlg','lock'].map($);
 function syncInert(){const[d,sl,dl,lk]=ovs.map(e=>e.classList.contains('on')),under=d||sl||dl||lk;
