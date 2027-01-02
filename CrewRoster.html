@@ -464,7 +464,12 @@ function fbErr(e){const c=(e&&(e.code||e.message))||'';
  if(/need-login/.test(c))return'Please sign in with Google again.';
  if(/network|unavailable|Failed to fetch|import/.test(c))return'No internet. Try again when the internet is back.';
  return'Cloud error: '+String(c).slice(0,120)}
+const isApp=()=>document.referrer.startsWith('android-app://')||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+function syncLogin(){try{const t=JSON.parse(localStorage.getItem(K)||'{}');if(t.fb&&!S.fb){S.fb=t.fb;S.fbErr='';save();render();toast('Signed in: '+S.fb.email)}}catch(e){}}
+async function loginPage(){if(await dialog({title:'Sign in with Google',msg:'Sign in here. When it says "Signed in", go back to the CrewRoster app.',ok:'Continue'})){await fbSignIn();if(S.fb)alert('Signed in as '+S.fb.email+'. You can now go back to the CrewRoster app.')}}
 async function fbSignIn(){if(!navigator.onLine){alert('No internet. You need internet only to sign in.');return}
+ if(isApp()&&!/[?&]login=1/.test(location.search)){const u=location.origin+location.pathname+'?login=1';toast('Opening the browser to sign in...');
+  setTimeout(()=>{location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end'},700);return}
  try{const m=await fbLoad(),r=await m.Au.signInWithPopup(m.auth,new m.Au.GoogleAuthProvider());S.fb={uid:r.user.uid,email:r.user.email,name:r.user.displayName};S.fbErr='';save();render();toast('Signed in: '+S.fb.email)}catch(e){alert(fbErr(e))}}
 async function fbSignOut(){try{if(navigator.onLine){const m=await fbLoad();await m.Au.signOut(m.auth)}}catch(e){}S.fb=null;save();render();toast('Signed out. Your data stays on this phone.')}
 const backupDocs=()=>{const d={...S};['pin','clientId','user','fb','fbErr','months'].forEach(k=>delete d[k]);return d};
@@ -632,7 +637,7 @@ function render(){
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='updated')toast('New version ready. Close and reopen the app to update.')});navigator.serviceWorker.register('sw.js').catch(()=>{})}
 rollover();view('home');setTab('menu');render();setInterval(()=>{if(rollover())render()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rollover())render()});
 if(S.pin)$('lock').classList.add('on');
-setTimeout(autoBackup,4000);addEventListener('online',()=>{render();autoBackup()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoBackup()});
+setTimeout(autoBackup,4000);addEventListener('online',()=>{render();autoBackup()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncLogin();autoBackup()}});if(/[?&]login=1/.test(location.search))setTimeout(loginPage,800);
 /* While any overlay is open, the screens underneath cannot be touched or scrolled */
 const ovs=['drawer','slipView','dlg','lock'].map($);
 function syncInert(){const[d,sl,dl,lk]=ovs.map(e=>e.classList.contains('on')),under=d||sl||dl||lk;
